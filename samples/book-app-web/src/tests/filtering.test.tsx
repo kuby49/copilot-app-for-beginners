@@ -9,10 +9,10 @@ const defaultFilters: BookFiltersState = {
 };
 
 describe("filterBooks", () => {
-  it("matches title and author searches without depending on letter case", () => {
+  it.each(["hobbit", "HOBBIT", "  tOLkIeN  "])("finds The Hobbit when searching for %j", (searchTerm) => {
     const results = filterBooks(books, {
       ...defaultFilters,
-      searchTerm: "hobbit"
+      searchTerm
     });
 
     expect(results.map((book) => book.title)).toEqual(["The Hobbit"]);
